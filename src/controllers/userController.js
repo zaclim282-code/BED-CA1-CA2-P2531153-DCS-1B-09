@@ -72,29 +72,7 @@ export const getUserById = async (req, res) => {
 export const createUser = async (req, res) => {
     try {
         const { username, password } = req.body
-
-        // Validate username
-        if (!username || typeof username !== "string") {
-            return res.status(400).json({
-                error: "Invalid username"
-            });
-        }
-
-        // Validate password
-        if (!password || typeof password !== "string") {
-            return res.status(400).json({
-                error: "Invalid password"
-            });
-        }
-
         const cleanedUsername = username.trim();
-
-        // Reject whitespace-only values
-        if (!cleanedUsername || !password.trim()) {
-            return res.status(400).json({
-                error: "Username and password cannot be empty"
-            });
-        }
 
         // Check for duplicate usernames
         const [existingUser] = await db
